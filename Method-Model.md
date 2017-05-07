@@ -1,4 +1,4 @@
-Begitu suatu class extends dari class `Model`, maka secara otomatis class tersebut memiliki method-method seperti di bawah:
+Begitu suatu class extends dari class `Model`, maka secara otomatis class tersebut memiliki method-method seperti di bawah. Silahkan mengacu pada [Kondisi Where](Kondisi-Where) untuk penjelasan lebih detail tentang setiap parameter `$where` di masing-masing method di bawah.
 
 ## avg($field[, $where=null) 
 
