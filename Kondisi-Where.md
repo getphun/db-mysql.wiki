@@ -1,6 +1,6 @@
 Kondisi `$where` bisa didefinisikan dengan berbagai cara. Setiap method yang menerima argument `$where` bisa menggunakan salah satu dari beberapa cara mendefinisikan `$where` di bawah:
 
-# Satu Table ID
+## Satu Table ID
 
 Jika ingin memiliki satu baris saja dan mengetahui id baris tersebut, maka bisa menggunakan bentuk `$where` integer:
 
