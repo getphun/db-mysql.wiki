@@ -18,14 +18,18 @@ Perintah `create` akan mengembalikan id baris yang baru dibuat.
 Panggil method `createMany` dengan parameter semua baris baru. Nilai yang dikembalikan dengan query ini adalah `boolean` `true` jika berhasil.
 
 ```php
-
 $data = [
     [ 'name' => 'Haris' ],
-    [ 'name' => 'Sari' ],
-    [ 'name' => 'Ilham' ]
+    [ 'name' => 'Sari', 'posts' => 12 ],
+    [ 'name' => 'Ilham', 'email' => 'ilham@gmail.com' ]
 ];
 
 $result = User::createMany($data);
 deb( User::lastQuery() );
-// INSERT INTO `tbl_user` (`name`) VALUES ('Haris'), ('Sari'), ('Ilham');
+// INSERT INTO `tbl_user` (`name`, `posts`, `email`) VALUES 
+//     ('Haris', NULL, NULL), 
+//     ('Sari', 12, NULL), 
+//     ('Ilham', NULL, 'ilham@gmail.com');
 ```
+
+Perhatikan bahwa masing-masing row memiliki properi yang berbeda. Model akan menggenerasi query agar semua row memiliki jumlah properti yang sama. Jika properti tidak ada, maka nilai `NULL` akan digunakan.
