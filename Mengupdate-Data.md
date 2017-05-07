@@ -1,4 +1,4 @@
-Ada beberapa method untuk mengupdate data tabel, tapi yang paling sering digunakan adalah `set`. Method `set` menerima dua parameter, yang pertama adalah data row yang ingin diupdate, dan kondisi `$where` yang menentukan baris yang ingin diupdate. Semua method update table menggunakan koneksi `write`.
+Ada beberapa method untuk mengupdate data tabel, tapi yang paling sering digunakan adalah `set`. Method `set` menerima dua parameter, yang pertama adalah data row yang ingin diupdate, dan kondisi `$where` yang menentukan baris yang ingin diupdate. Semua method update table menggunakan koneksi `write`. Untuk lebih mengerti tentang cara mengisi nilai `$where`, silahkan lihat [Kondisi Where](Kondisi-Where).
 
 ## Update Kolom Dengan set
 
