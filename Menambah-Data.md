@@ -1,4 +1,4 @@
-Ada dua method untuk menambah data dengan modul ini, pertama `create` untuk menambah satu baris, dan `createMany` untuk menambah banyak baris dalam satu kali query.
+Ada dua method untuk menambah data dengan modul ini, pertama `create` untuk menambah satu baris, dan `createMany` untuk menambah banyak baris dalam satu kali query. Kedua perintah ini menggunakan koneksi `write`.
 
 ## Menambah Satu Baris
 
