@@ -252,3 +252,173 @@ $last_query = User::lastQuery();
 ```
 
 ## max($field[, $where])
+
+```php
+/**
+ * Mengambil nilai tertinggi pada suatu kolom
+ * @param string $field Kolom yang akan dihitung
+ * @param mixed $where Kondisi `WHERE`
+ * @return integer nilai tertinggi
+ */
+
+// Mengambil nilai tertinggi dari kolom post di tabel user
+$max = User::max('post');
+
+// Mengambil nilai tertinggi dari kolom post di tabel user
+// dimana user id > 10
+$max = User::max('post', 'id > 10');
+```
+
+## min($field[, $where])
+
+```php
+/**
+ * Mengambil nilai terendah pada suatu kolom
+ * @param string $field Kolom yang akan dihitung
+ * @param mixed $where Kondisi `WHERE`
+ * @return integer nilai terendah
+ */
+
+// Mengambil nilai terendah dari kolom post di tabel user
+$min = User::min('post');
+
+// Mengambil nilai terendah dari kolom post di tabel user
+// dimana user id > 10
+$min = User::min('post', 'id > 10');
+```
+
+## putField($sql, $args)
+
+```php
+/**
+ * Menambahkan nama kolom ke dalam suatu SQL string
+ *    yang memiliki kolom placeholder
+ * @param string $sql Sql string dengan placeholder
+ * @param array $args placeholder-field pair yang akan ditambahkan ke $sql
+ * @return string sql setelah placeholder diganti dengan nama field.
+ */
+
+$sql = 'SELECT :col FROM :table';
+$bind = [
+    'col' => 'id',
+    'table' => 'user'
+];
+$sql = User::putField($sql, $bind);
+// SELECT `id` FROM `user`
+```
+
+## putValue($sql, $args)
+
+```php
+/**
+ * Menambahkan nilai kolom ke dalam suatu SQL string
+ *    yang memiliki nilai placeholder
+ * @param string $sql Sql string dengan placeholder
+ * @param array $args placeholder-value pair yang akan ditambahkan ke $sql
+ * @return string sql setelah placeholder diganti dengan nilai field.
+ */
+
+$sql = 'SELECT * FROM user WHERE id IN :ids AND name = :name';
+$bind = [
+    'ids' => [1,2],
+    'name' => 'iqbal'
+];
+$sql = User::putValue($sql, $bind);
+// SELECT * FROM user WHERE id IN (1, 2) AND name = 'iqbal'
+```
+
+## putWhere($sql, $where)
+
+```php
+/**
+ * Menambahkan kondisi where ke dalam suatu SQL string
+ *    yang memiliki nilai where placeholder
+ * @param string $sql Sql string dengan placeholder
+ * @param mixed $where kondisi where
+ * @return string sql setelah placeholder diganti dengan nilai where.
+ */
+
+$sql = 'SELECT * FROM user WHERE :where';
+$where = [
+    'age' => 'old',
+    'ids' => [1,2,3]
+];
+
+$sql = User::putWhere($sql, $where);
+// SELECT * FROM user WHERE `age` = 'old' AND `ids` IN (1, 2, 3)
+```
+
+## query($sql[, $target='read'])
+
+```php
+/**
+ * Eksekusi plain SQL. Setiap nilai harus sudah di escape
+ *    agar menghindari SQL Injection
+ * @param string $sql SQL yang akan dieksekusi
+ * @param string $target Target koneksi DB, nilai standar 'read'
+ * @return boolean|array Query select akan mengembalikan array rows
+ *    selebihnya boolean
+ */
+
+$sql = 'SELECT * FROM user;';
+$users = User::query($sql, 'read');
+```
+
+## remove([$where=null])
+
+```php
+/**
+ * Menghapus baris dari table
+ * @param mixed $where Kondisi `WHERE`
+ * @return boolean true jika berhasil
+ */
+
+// Menghapus user id 1 dari table user
+User::remove(1);
+```
+
+## set($row[, $where=null])
+
+```php
+/**
+ * Update tabel
+ * @param array $row field-value pair data yang akan diupdate
+ * @param mixed $where Kondisi `WHERE`
+ * @return boolean true jika berhasil
+ */
+
+$data = ['name' => 'iqbal'];
+
+// Update data user dengan id 1
+User::set($data, 1);
+```
+
+## sum($field[, $where=null])
+
+```php
+/**
+ * Menjumlahkan semua nilai dari suatu field
+ * @param string $field Field yang akan dijumlahkan
+ * @param mixed $where Kondisi `WHERE`
+ * @return integer nilai penjumlahan semua kolom
+ */
+
+// Menjumlahkan semua nilai kolom post di tabel user
+$total = User::sum('post');
+
+// Menjumlahkan semua nilai kolom post di table user
+// dimana user id > 10
+$total = User::sum('post', 'id > 10');
+```
+
+## truncate([$target='write'])
+
+```php
+/**
+ * Truncate suatu tabel
+ * @param string $target Target koneksi yang ingin di truncate
+ * @return boolean true jika berhasil
+ */
+
+User::truncate();
+```
