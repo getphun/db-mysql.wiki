@@ -7,4 +7,4 @@ Adalah modul yang menyediakan layanan Model untuk database MySQL. Modul ini mung
    1. [Menghapus Data](Menghapus-Data)
    1. [Mengupdate Data](Mengupdate-Data)
    1. [Mengambil Data](Mengambil-Data)
-   1. [Kondisi Where] [.](Kondisi-Where)
+   1. [Kondisi Where](Kondisi-Where)
