@@ -81,3 +81,30 @@ $where = [
 $users = User::get($where);
 // SELECT * FROM `user` WHERE `id` != 1 AND `name` NOT IN ('iqbal', 'haris')
 ```
+
+## q_field
+
+Ini adalah public properti model yang menentukan nama kolom yang akan digunkan pada `LIKE` operator jika nama field yang dikirim adalah `q`. Hal ini dibutuhkan ketika ingin mencari suatu data dimana pemilihan baris dilakukan dengan operator `LIKE` pada suatu kolom tertentu.
+
+Untuk bisa menggunakan fitur ini, pastikan model memiliki properti `public $q_field` dengan nilai nama kolom yang bisa dicari. Contoh di bawah adalah cara mendefinisikan model `User` yang mana pencarian bisa dilakukan pada `fullname`:
+
+```php
+<?php
+
+namespace Core\Model;
+
+class User extends \Model{
+    public $q_field = 'fullname';
+}
+```
+
+Dengan begitu, pada saat pemilihan data dengan perintah `get` dan menggunakan where kondisi `Assoc Array`, maka kolom `q` akan diubah secara otomatis menjadi `fullname` dan operator yang digunakan adalah `LIKE`. Lihat contoh di bawah untuk lebih mengerti:
+
+```php
+...
+public function index(){
+    $user = User::get([ 'q' => 'qb' ]);
+    deb( User::lastQuery() );
+    // SELECT * FROM `user` WHERE `fullname` LIKE '%qb%'
+}
+```
