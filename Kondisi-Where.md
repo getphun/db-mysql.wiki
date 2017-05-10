@@ -98,7 +98,7 @@ class User extends \Model{
 }
 ```
 
-Dengan begitu, pada saat pemilihan data dengan perintah `get` dan menggunakan where kondisi `Assoc Array`, maka kolom `q` akan diubah secara otomatis menjadi `fullname` dan operator yang digunakan adalah `LIKE`. Lihat contoh di bawah untuk lebih mengerti:
+Dengan begitu, pada saat pemilihan data dengan perintah `get` dan menggunakan where kondisi [Assoc Array](#assoc-array), maka kolom `q` akan diubah secara otomatis menjadi `fullname` dan operator yang digunakan adalah `LIKE`. Lihat contoh di bawah untuk lebih mengerti:
 
 ```php
 ...
