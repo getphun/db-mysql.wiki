@@ -2,9 +2,10 @@ Begitu suatu class extends dari class `Model`, maka secara otomatis class terseb
 
 ## avg($field[, $where=null) 
 
+Menghitung nilai rata-rata salah satu field suatu tabel.
+
 ```php
 /**
- * Menghitung nilai rata-rata field suatu tabel.
  * @connection read
  * @param string $field Field yang akan dihitung.
  * @param mixed $where Kondisi `WHERE`.
@@ -21,9 +22,10 @@ $average = Post::avg('pageviews', 'id > 100');
 
 ## count([$where=null])
 
+Menghitung jumlah baris yang ada pada suatu tabel.
+
 ```php
 /**
- * Menghitung jumlah baris pada suatu tabel
  * @connection read
  * @param mixed $where Kondisi `WHERE`.
  * @return integer
@@ -38,9 +40,11 @@ $total = User::count('id > 10');
 
 ## countGroup($group[, $where])
 
+Menghitung jumlah baris yang dikelompokkan berdasarkan suatu nilai kolom pada suatu
+tabel.
+
 ```php
 /**
- * Menghitung jumlah baris berdasarkan suatu kolom
  * @connection read
  * @param string $group Pengelompokan baris
  * @param mixed $where Kondisi `WHERE`.
@@ -56,9 +60,11 @@ $totals = Post::countGroup('user', ['id > 10']);
 
 ## create($row)
 
+Menambah data baru ke table 
+
+
 ```php
 /**
- * Menambah data baru ke table 
  * @connection write
  * @param array $row field-value pair data yang ingin di tambahkan.
  * @return integer id table yang terbuat.
@@ -74,9 +80,10 @@ $row['id'] = User::create($row);
 
 ## createMany($rows)
 
+Menambahkan beberapa data sekaligus ke tabel
+
 ```php
 /**
- * Menambahkan beberapa data sekaligus ke tabel
  * @connection write
  * @param array $rows daftar $row yang ingin ditambakan.
  * @return boolean
@@ -97,9 +104,10 @@ User::createMany($rows);
 
 ## dec($field[, $where=null[, $total=1]])
 
+Mengurai nilai suatu kolom tabel
+
 ```php
 /**
- * Mengurai nilai suatu kolom tabel
  * @connection write
  * @param string $field Kolom yang ingin dikurangi
  * @param array $where Kondisi `WHERE`
@@ -120,12 +128,11 @@ User::dec('post', ['id > 10'], 5);
 
 ## escape($str)
 
+Escape string dengan `mysqli_real_escape_string`. Hanya penggunaan method `query`
+yang perlu di-escape. Method lain akan secara otomatis meng-escape nilai kolom.
+
 ```php
 /**
- * Escape string dengan `mysqli_real_escape_string`
- *     Hanya penggunaan method `query` yang perlu di escape
- *     method lain akan secara otomatis meng-escape nilai
- *     kolom
  * @connection read
  * @param string $str String yang ingin di-escape
  * @return string escaped str
@@ -134,11 +141,30 @@ User::dec('post', ['id > 10'], 5);
 $str = User::escape("I'm fine");
 ```
 
-## get([$where=null[, $total=true[, $page=false[, $order='']]]])
+## filter($q[, $total=20[, $page=1]])
+
+Mengambil baris dari suatu tabel dimana nilai kolom yang didefinisikan oleh model
+dengan nama `q_field` memiliki karakter yang sama dengan parameter `$q`. Fungsi ini
+akan mengurutkan hasil berdasarkan panjang karakter `q_field`.
 
 ```php
 /**
- * Mengambil baris dari suatu tabel
+ * @param string $q Query pencarian
+ * @param integer $total Total data yang akan diambil.
+ * @param integer $page Nilai halaman sekarang.
+ * @return array object atau false.
+ */
+
+$users = User::filter('iq');
+```
+
+## get([$where=null[, $total=true[, $page=false[, $order='']]]])
+
+Mengambil baris dari suatu tabel dengan berbagai ketentuan.
+
+```php
+/**
+ * 
  * @connection read
  * @param mixed $where Kondisi `WHERE`
  * @param int|bool $total Total baris yang ingin diambil
@@ -171,9 +197,11 @@ $users = User::get('id > 10', true, false, 'name ASC');
 
 ## getConn([$target='read'])
 
+Mengambil object koneksi model. Fungsi ini akan mengembalikan nilai yang dikembalikan
+oleh fungsi `mysqli_connect`.
+
 ```php
 /**
- * Mengambil object koneksi model
  * @param string $target Target koneksi ( read|write )
  * @return object MySQLi
  */
@@ -183,9 +211,10 @@ $conn = User::getConn('read'); // PDO Object
 
 ## getConnName([$target='read'])
 
+Mengambil nama koneksi model.
+
 ```php
 /**
- * Mengambil nama koneksi model
  * @param string $target Target koneksi ( read|write )
  * @return string Nama koneksi
  */
@@ -195,9 +224,10 @@ $conn_name = User::getConnName('read'); // conn_1
 
 ## getTable()
 
+Mengambil nama tabel yang diwakili oleh model.
+
 ```php
 /**
- * Mengambil nama tabel suatu model
  * @return string name table
  */
 
@@ -206,9 +236,10 @@ $table = User::getTable(); // user
 
 ## inc($field[, $where=null[, $total=1]])
 
+Menambah nilai suatu kolom tabel
+
 ```php
 /**
- * Menambah nilai suatu kolom tabel
  * @connection write
  * @param string $field Kolom yang ingin ditambahkan
  * @param array $where Kondisi `WHERE`
@@ -229,9 +260,11 @@ User::inc('post', ['id > 10'], 5);
 
 ## lastId()
 
+Mengambil nilai auto-increment dari query insert terakhir.
+
+
 ```php
 /**
- * Mengambil niali auto-increment dari query insert terakhir
  * @connection write
  * @return integer
  */
@@ -242,9 +275,10 @@ $user_id = User::lastId();
 
 ## lastQuery()
 
+Mengabil query terakhir yang dieksekusi oleh model.
+
 ```php
 /**
- * Mengabil query terakhir yang di eksekusi oleh model
  * @return string
  */
 
@@ -253,9 +287,10 @@ $last_query = User::lastQuery();
 
 ## max($field[, $where])
 
+Mengambil nilai tertinggi pada suatu kolom.
+
 ```php
 /**
- * Mengambil nilai tertinggi pada suatu kolom
  * @param string $field Kolom yang akan dihitung
  * @param mixed $where Kondisi `WHERE`
  * @return integer nilai tertinggi
@@ -271,9 +306,10 @@ $max = User::max('post', 'id > 10');
 
 ## min($field[, $where])
 
+Mengambil nilai terendah pada suatu kolom.
+
 ```php
 /**
- * Mengambil nilai terendah pada suatu kolom
  * @param string $field Kolom yang akan dihitung
  * @param mixed $where Kondisi `WHERE`
  * @return integer nilai terendah
@@ -289,10 +325,10 @@ $min = User::min('post', 'id > 10');
 
 ## putField($sql, $args)
 
+Menambahkan nama kolom ke dalam suatu SQL string yang memiliki kolom placeholder.
+
 ```php
 /**
- * Menambahkan nama kolom ke dalam suatu SQL string
- *    yang memiliki kolom placeholder
  * @param string $sql Sql string dengan placeholder
  * @param array $args placeholder-field pair yang akan ditambahkan ke $sql
  * @return string sql setelah placeholder diganti dengan nama field.
@@ -309,10 +345,11 @@ $sql = User::putField($sql, $bind);
 
 ## putValue($sql, $args)
 
+Menambahkan nilai kolom ke dalam suatu SQL string yang memiliki nilai placeholder.
+Fungsi ini akan meng-escape semua nilai secara otomatis.
+
 ```php
 /**
- * Menambahkan nilai kolom ke dalam suatu SQL string
- *    yang memiliki nilai placeholder
  * @param string $sql Sql string dengan placeholder
  * @param array $args placeholder-value pair yang akan ditambahkan ke $sql
  * @return string sql setelah placeholder diganti dengan nilai field.
@@ -329,10 +366,10 @@ $sql = User::putValue($sql, $bind);
 
 ## putWhere($sql, $where)
 
+Menambahkan kondisi where ke dalam suatu SQL string yang memiliki `:where` placeholder.
+
 ```php
 /**
- * Menambahkan kondisi where ke dalam suatu SQL string
- *    yang memiliki nilai where placeholder
  * @param string $sql Sql string dengan placeholder
  * @param mixed $where kondisi where
  * @return string sql setelah placeholder diganti dengan nilai where.
@@ -350,10 +387,10 @@ $sql = User::putWhere($sql, $where);
 
 ## query($sql[, $target='read'])
 
+Eksekusi plain SQL. Setiap nilai harus sudah di-escape agar menghindari SQL Injection
+
 ```php
 /**
- * Eksekusi plain SQL. Setiap nilai harus sudah di escape
- *    agar menghindari SQL Injection
  * @param string $sql SQL yang akan dieksekusi
  * @param string $target Target koneksi DB, nilai standar 'read'
  * @return boolean|array Query select akan mengembalikan array rows
@@ -366,9 +403,10 @@ $users = User::query($sql, 'read');
 
 ## remove([$where=null])
 
+Menghapus baris dari tabel.
+
 ```php
 /**
- * Menghapus baris dari table
  * @param mixed $where Kondisi `WHERE`
  * @return boolean true jika berhasil
  */
@@ -379,9 +417,10 @@ User::remove(1);
 
 ## set($row[, $where=null])
 
+Update tabel.
+
 ```php
 /**
- * Update tabel
  * @param array $row field-value pair data yang akan diupdate
  * @param mixed $where Kondisi `WHERE`
  * @return boolean true jika berhasil
@@ -395,9 +434,10 @@ User::set($data, 1);
 
 ## sum($field[, $where=null])
 
+Menjumlahkan semua nilai dari suatu field
+
 ```php
 /**
- * Menjumlahkan semua nilai dari suatu field
  * @param string $field Field yang akan dijumlahkan
  * @param mixed $where Kondisi `WHERE`
  * @return integer nilai penjumlahan semua kolom
@@ -413,9 +453,10 @@ $total = User::sum('post', 'id > 10');
 
 ## truncate([$target='write'])
 
+Truncate suatu tabel.
+
 ```php
 /**
- * Truncate suatu tabel
  * @param string $target Target koneksi yang ingin di truncate
  * @return boolean true jika berhasil
  */
