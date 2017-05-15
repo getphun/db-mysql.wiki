@@ -141,23 +141,6 @@ yang perlu di-escape. Method lain akan secara otomatis meng-escape nilai kolom.
 $str = User::escape("I'm fine");
 ```
 
-## filter($q[, $total=20[, $page=1]])
-
-Mengambil baris dari suatu tabel dimana nilai kolom yang didefinisikan oleh model
-dengan nama `q_field` memiliki karakter yang sama dengan parameter `$q`. Fungsi ini
-akan mengurutkan hasil berdasarkan panjang karakter `q_field`.
-
-```php
-/**
- * @param string $q Query pencarian
- * @param integer $total Total data yang akan diambil.
- * @param integer $page Nilai halaman sekarang.
- * @return array object atau false.
- */
-
-$users = User::filter('iq');
-```
-
 ## get([$where=null[, $total=true[, $page=false[, $order='']]]])
 
 Mengambil baris dari suatu tabel dengan berbagai ketentuan.
