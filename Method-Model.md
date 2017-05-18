@@ -1,5 +1,31 @@
 Begitu suatu class extends dari class `Model`, maka secara otomatis class tersebut memiliki method-method seperti di bawah. Silahkan mengacu pada [Kondisi Where](Kondisi-Where) untuk penjelasan lebih detail tentang setiap parameter `$where` di masing-masing method di bawah.
 
+1. [avg](#avgfield-wherenull)
+1. [count](#countwherenull)
+1. [countGroup](#countgroupgroup-where)
+1. [create](#createrow)
+1. [createMany](#createmanyrows)
+1. [dec](#decfield-wherenull-total1)
+1. [escape](#escapestr)
+1. [get](#getwherenull-totaltrue-pagefalse-order)
+1. [getConn](#getconntargetread)
+1. [getConnName](#getconnnametargetread)
+1. [getTable](#gettable)
+1. [inc](#incfield-wherenull-total1)
+1. [lastError](#lasterror)
+1. [lastId](#lastid)
+1. [lastQuery](#lastquery)
+1. [max](#maxfield-where)
+1. [min](#minfield-where)
+1. [putField](#putfieldsql-args)
+1. [putValue](#putvaluesql-args)
+1. [putWhere](#putwheresql-where)
+1. [query](#querysql-targetread)
+1. [remove](#removewherenull)
+1. [set](#setrow-wherenull)
+1. [sum](#sumfield-wherenull)
+1. [truncate](#truncatetargetwrite)
+
 ## avg($field[, $where=null) 
 
 Menghitung nilai rata-rata salah satu field suatu tabel.
@@ -240,6 +266,20 @@ User::inc('post', 1);
 // dengan id > 10 sebanyak 5
 User::inc('post', ['id > 10'], 5);
 ```
+
+## lastError()
+
+Mengambil pesan error dari eksekusi query terakhi.
+
+```php
+/**
+ * @return boolean false atau string pesan error
+ */
+
+if(false === User::create(['id'=>1, 'not-exists-field'=>2]))
+    echo User::lastError();
+```
+
 
 ## lastId()
 
