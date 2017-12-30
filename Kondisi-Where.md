@@ -82,6 +82,18 @@ $users = User::get($where);
 // SELECT * FROM `user` WHERE `id` != 1 AND `name` NOT IN ('iqbal', 'haris')
 ```
 
+## Assoc Array Dengan __between
+
+Assoc Array juga menerima key `__between` untuk membentuk kondisi `BETWEEN` dengan nilai array index #1 adalah nilai minimal, dan nilai array #2 adalah nilai maksimal.
+
+```php
+$where = [
+    'price' => ['__between', 12, 125]
+];
+$users = Product::get($where);
+// SELECT * FROM `product` WHERE `price` BETWEEN 12 AND 125;
+```
+
 ## q_field
 
 Ini adalah public properti model yang menentukan nama kolom yang akan digunkan pada `LIKE` operator jika nama field yang dikirim adalah `q`. Hal ini dibutuhkan ketika ingin mencari suatu data dimana pemilihan baris dilakukan dengan operator `LIKE` pada suatu kolom tertentu.
